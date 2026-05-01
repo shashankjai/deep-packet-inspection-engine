@@ -929,44 +929,60 @@ python3 generate_test_pcap.py
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║              DPI ENGINE v2.0 (Multi-threaded)                 ║
+║              DPI ENGINE v2.0 (Multi-threaded)                ║
 ╠══════════════════════════════════════════════════════════════╣
 ║ Load Balancers:  2    FPs per LB:  2    Total FPs:  4        ║
 ╚══════════════════════════════════════════════════════════════╝
 
 [Rules] Blocked app: YouTube
-[Rules] Blocked IP: 192.168.1.50
+
+Opened PCAP file: test_dpi.pcap
+  Version: 2.4
+  Snaplen: 65535 bytes
+  Link type: 1 (Ethernet)
 
 [Reader] Processing packets...
 [Reader] Done reading 77 packets
 
 ╔══════════════════════════════════════════════════════════════╗
-║                      PROCESSING REPORT                        ║
+║                      PROCESSING REPORT                       ║
 ╠══════════════════════════════════════════════════════════════╣
-║ Total Packets:                77                              ║
-║ Total Bytes:                5738                              ║
-║ TCP Packets:                  73                              ║
-║ UDP Packets:                   4                              ║
+║ Total Packets:                77                             ║
+║ Total Bytes:                5738                             ║
+║ TCP Packets:                  73                             ║
+║ UDP Packets:                   4                             ║
 ╠══════════════════════════════════════════════════════════════╣
-║ Forwarded:                    69                              ║
-║ Dropped:                       8                              ║
+║ Forwarded:                    76                             ║
+║ Dropped:                       1                             ║
 ╠══════════════════════════════════════════════════════════════╣
 ║ THREAD STATISTICS                                             ║
-║   LB0 dispatched:             53                              ║
-║   LB1 dispatched:             24                              ║
-║   FP0 processed:              53                              ║
-║   FP1 processed:               0                              ║
-║   FP2 processed:               0                              ║
-║   FP3 processed:              24                              ║
+║   LB0 dispatched:             53                             ║
+║   LB1 dispatched:             24                             ║
+║   FP0 processed:              53                             ║
+║   FP1 processed:               0                             ║
+║   FP2 processed:               0                             ║
+║   FP3 processed:              24                             ║
 ╠══════════════════════════════════════════════════════════════╣
-║                   APPLICATION BREAKDOWN                       ║
+║                   APPLICATION BREAKDOWN                      ║
 ╠══════════════════════════════════════════════════════════════╣
-║ HTTPS                39  50.6% ##########                     ║
-║ Unknown              16  20.8% ####                           ║
-║ YouTube               4   5.2% # (BLOCKED)                    ║
-║ DNS                   4   5.2% #                              ║
-║ Facebook              3   3.9%                                ║
-║ ...                                                           ║
+║ HTTPS                39  50.6% ##########                    ║
+║ Unknown              16  20.8% ####                          ║
+║ DNS                   4   5.2% #                             ║
+║ Twitter/X             3   3.9%                               ║
+║ HTTP                  2   2.6%                               ║
+║ TikTok                1   1.3%                               ║
+║ Apple                 1   1.3%                               ║
+║ Telegram              1   1.3%                               ║
+║ Amazon                1   1.3%                               ║
+║ Instagram             1   1.3%                               ║
+║ Discord               1   1.3%                               ║
+║ Facebook              1   1.3%                               ║
+║ YouTube               1   1.3%                               ║
+║ GitHub                1   1.3%                               ║
+║ Zoom                  1   1.3%                               ║
+║ Google                1   1.3%                               ║
+║ Spotify               1   1.3%                               ║
+║ Cloudflare            1   1.3%                               ║
 ╚══════════════════════════════════════════════════════════════╝
 
 [Detected Domains/SNIs]
@@ -1046,8 +1062,14 @@ The key insight is that even HTTPS traffic leaks the destination domain in the T
 
 ---
 
-## Questions?
+---
 
-If you have questions about any part of this project, the code is well-commented and follows the same flow described in this document. Start with the simple version (`main_working.cpp`) to understand the concepts, then move to the multi-threaded version (`dpi_mt.cpp`) to see how parallelism is added.
+## 👨‍💻 Author
 
-Happy learning! 🚀
+**Shashank Jaiswal**
+
+- Built a multi-threaded DPI engine in C++ for network traffic analysis  
+- Implemented TLS SNI-based application detection and flow-level filtering  
+- Designed scalable architecture using load balancing and fast-path processing  
+
+---
